@@ -5,7 +5,7 @@ summary: "Operate dependable software through observability, bounded work, secur
 
 ## Reliability includes the ability to explain failure
 
-Software that runs locally benefits from an unusually forgiving operator: its author knows the setup and can inspect the code. Production users do not share that context. Reliable operation requires observable state, bounded resource use, controlled access, and recovery that does not depend on guesswork.
+Software that runs locally benefits from an unusually forgiving operator: its author knows the setup and can inspect the code. Production users do not share that context. Users need understandable status and errors, sensible resource limits, and a recovery process they can follow.
 
 A local developer tool still has operational responsibilities. It can fill a disk with logs, leave containers running, overwrite a user's repository, or leak a provider credential. Production engineering applies to the environment where the product is used, even when there is no hosted server.
 
@@ -56,7 +56,7 @@ Restore service using a known rollback or mitigation. Communicate what is known,
 
 For a local evaluator that leaves processes behind, the response may be a documented way to identify and stop only its own resources, followed by a fix that guarantees cleanup. A broad command that deletes all containers would transfer the incident's cost to unrelated user work.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Logging everything increases cost and exposure without ensuring observability. Alerting on every exception teaches people to ignore alerts. Build alerts around actionable user impact and provide a clear investigation path.
 

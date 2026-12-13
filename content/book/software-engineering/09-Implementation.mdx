@@ -5,7 +5,7 @@ summary: "Build in small verified increments with explicit errors, cohesive modu
 
 ## Make correctness easy to inspect
 
-Maintainable code reveals what it does, where inputs are trusted, and how failures travel. Short functions help only when they express coherent responsibilities. Splitting a simple operation across twelve generic helpers can make it harder to understand than a slightly longer, direct implementation.
+Code is easier to maintain when a reader can follow the inputs, decisions, and errors. Short functions help only when they express coherent responsibilities. Splitting a simple operation across twelve generic helpers can make it harder to understand than a slightly longer, direct implementation.
 
 Start with a thin path through the system. For an evaluator, parse a trusted task, run a known fixture, classify its result, and write a report. Keep the first fixture deliberately boring. Once the lifecycle works, add more realistic tasks and one agent integration. Generating an entire application at once makes it harder to identify which assumption caused a failure.
 
@@ -61,7 +61,7 @@ Use abstractions when they remove real duplication or isolate a changing boundar
 
 Incremental implementation supports this judgment. Make one change, run the smallest relevant check, inspect the result, then continue. Review generated code with the same standards as handwritten code: does it satisfy the requirement, handle the relevant failure, and fit the existing architecture?
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Swallowing errors creates false success. Logging an exception and rethrowing it at every layer creates repeated noise. Decide which layer adds context and which layer presents the final error.
 

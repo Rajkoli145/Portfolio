@@ -5,7 +5,7 @@ summary: "Describe components, contracts, data flow, persistence, and failure pa
 
 ## Design the path from input to outcome
 
-System design explains how cooperating parts deliver the required behavior. A useful design lets another engineer answer where data enters, who owns it, what can fail, and how a result becomes visible. It does not require a large distributed system. A local CLI has boundaries, state transitions, and resource lifecycles too.
+System design explains how cooperating parts deliver the required behavior. Describe where data enters, which component owns each step, what can fail, and how the user receives the result. Even a small CLI needs clear answers to these questions.
 
 Begin with the happy path, then follow a failure through the same components. If you can describe how a run starts but not what happens when verification times out, the design is incomplete at precisely the point where users will need the most help.
 
@@ -64,7 +64,7 @@ Design cancellation as a lifecycle operation. Killing the CLI's waiting process 
 
 For each boundary, ask: what is the input limit, who validates it, what is persisted, and what happens after interruption? Those answers often reveal a simpler design than adding infrastructure preemptively.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Boxes labeled “backend,” “AI,” and “database” conceal responsibilities rather than explain them. Diagrams without failure paths invite optimistic assumptions. A database or queue added solely for future scale imposes present costs without proving future benefit.
 

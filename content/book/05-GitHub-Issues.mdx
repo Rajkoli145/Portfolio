@@ -1,35 +1,20 @@
 ---
 title: "Chapter 5: GitHub Issues — Mining Developer Pain"
 createdAt: "2026-07-27"
-updatedAt: "2026-07-27"
+updatedAt: "2026-12-13"
 project: "startup-research-handbook"
 tags:
   - "handbook"
   - "startup-research"
 status: "published"
-summary: "Chapter from the Startup Research Handbook."
+summary: "Chapter from the Startup Research."
 ---
 
-> *"An open GitHub issue with 300 thumbs-up reactions and no fix after three years is not a bug report. It's a market research report that nobody charged you for."*
+## Investigate problems in issue trackers
 
----
+A GitHub issue can give you a concrete bug, feature request, reproduction, or discussion of a design constraint. Read the replies and linked pull requests to see what has been tried and why the issue remains open.
 
-## Why GitHub Issues Are a Distinct Research Channel
-
-Chapters 3 and 4 covered Reddit and Hacker News — both are *discussion* platforms, where people describe pain in prose, often vaguely, sometimes just to vent. GitHub Issues are structurally different, and that difference makes them one of the highest-precision sources in this entire handbook.
-
-A GitHub issue is not a complaint. It is a **feature request or bug report filed against a specific, named piece of software, by someone who is already a user of that software, describing a specific capability gap.** That single fact changes everything about the quality of the signal:
-
-- **The customer is already qualified.** They didn't just think about the category — they installed the tool, adopted it into their workflow, and hit a wall. This is a warmer lead than anything you'll find on Reddit or HN.
-- **The gap is already scoped.** Issues describe a specific missing capability, not a vague frustration. You get the Problem Statement Template (Chapter 1) largely pre-filled for you.
-- **Reactions are a clean, comparable votes signal.** Unlike Reddit upvotes (which reward entertainment value), GitHub reactions on an issue are almost always literal "I also want this" votes from real users of the tool.
-- **Labels do pre-filtering for you.** Maintainers tag issues as `feature-request`, `enhancement`, `wontfix`, `help-wanted` — this lets you filter directly for exactly the category of signal you want.
-- **Staleness itself is a signal.** An issue open for 2+ years with continued comments and reactions tells you the maintainer either can't or won't build this — which is your opening.
-- **It works for both open-source AND commercial products.** Many commercial SaaS products maintain public GitHub repos for their SDKs, CLIs, or open-source cores, even if the core product is closed-source. Their issue trackers still reveal real product gaps.
-
-The limitation: GitHub Issues skew almost entirely toward developer tools, infrastructure, APIs, and technical products. For non-technical verticals (healthcare operations, restaurant management, legal workflows), you will find far less here — but when a non-technical company's SaaS product does have a public GitHub repo (an SDK, integration library, or open-source component), it's worth checking regardless of industry.
-
----
+Reactions indicate interest among people who found the issue. They do not establish budget, urgency, or the size of a market. An old issue may reflect a deliberate scope decision, a difficult fix, or limited maintainer time.
 
 ## Anatomy of a GitHub Issue
 
@@ -322,7 +307,7 @@ New researchers filter to `is:open` by default and skip closed issues entirely. 
 Some of the best niche opportunities live in issues with only 5-10 reactions on a smaller, more specialized tool with a smaller total user base. Reaction count is relative to the repo's overall size and popularity — a 10-reaction issue on a niche 2,000-star repo can be proportionally stronger signal than a 50-reaction issue on a 200,000-star repo.
 
 ### Mistake 4: Not Reading Linked Pull Requests
-If someone submitted a PR attempting to fix the issue and it was rejected, the maintainer's rejection reason is often the single most valuable piece of competitive intelligence in the whole thread — it tells you exactly why the incumbent can't or won't solve this themselves (architecture constraints, scope decisions, maintainer bandwidth).
+If a proposed fix was rejected, read the maintainer's explanation. It may reveal architecture constraints, a scope decision, or limited maintenance time. Check whether that explanation still applies before treating it as a product opportunity.
 
 ### Mistake 5: Assuming GitHub Coverage Means Technical-Only Opportunities
 While GitHub Issues skew technical, the underlying business problem is often not technical at all — a monitoring dashboard gap (as in the worked example) reflects an operational reporting problem that could be solved as a full standalone product, not just a plugin or open-source contribution.

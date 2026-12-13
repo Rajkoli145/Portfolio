@@ -5,7 +5,7 @@ summary: "Choose the smallest complete workflow that can test a product assumpti
 
 ## Minimize the experiment, not the usefulness
 
-An MVP is a version that can test an important product assumption with real users. It is not a randomly incomplete feature set. A CLI that runs an agent but cannot explain its result may demonstrate execution technology without testing whether developers can trust comparisons.
+An MVP gives real users enough of the product to test an important assumption. A CLI that runs an agent but cannot explain its result may demonstrate execution technology without testing whether developers can trust comparisons.
 
 For a proposed AgentBench MVP, a complete workflow could be: select a trusted task, prepare a fixed starting state, run one supported agent adapter, verify the output, and save a report. Each step contributes to a usable result. A dashboard, accounts, remote workers, and a plugin marketplace can wait because this workflow can be evaluated without them.
 
@@ -42,7 +42,7 @@ Use vertical slices. First run a known deterministic command in an isolated fixt
 
 A dependency spike is different from a shippable slice. A short experiment that checks whether Docker cleanup works on the supported host may be disposable. State what it is intended to learn so that experimental code does not accidentally become the release architecture.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 “Just one more feature” frequently enters through edge cases that belong to a different audience. Keep a deferred list with the reason each item is outside the current learning objective. That makes saying no a reversible prioritization decision.
 

@@ -13,12 +13,13 @@ Personal portfolio, interactive engineering hub, and automated publishing platfo
 
 ## 💡 Key Features
 
-### 📚 MDX Handbook Library
-Handbook content is stored in `content/book` and compiled by Content Collections during development and builds:
-- **Software Engineering & Product Development Handbook**: 15 chapters from problem discovery through production engineering, including an evidence-bounded AgentBench case study.
-- **Startup Research Handbook**: 13 chapters on researching problems, customer needs, and market gaps.
+### 📚 Learning Library
+Learning content is stored in `content/book` and compiled by Content Collections during development and builds:
+- **Software Engineering & Product Development**: 15 chapters from problem discovery through production engineering, including an evidence-bounded AgentBench case study.
+- **Learning Terminal-Bench**: A separate learning journal covering task authoring, evaluation, and benchmark case studies.
+- **Startup Research**: 13 chapters on researching problems, customer needs, and market gaps.
 
-Each handbook has an independent table of contents, direct chapter URLs, and previous/next navigation at `/book`.
+Each collection has an independent table of contents, direct chapter URLs, and previous/next navigation at `/book`.
 
 ### 🎨 Custom Design System & Themes
 - **Interactive Dock Navigation**: macOS-style bottom dock with smooth hover effects, tooltips, and responsive layout.
@@ -57,12 +58,12 @@ Each handbook has an independent table of contents, direct chapter URLs, and pre
 ## 📁 Repository Structure
 
 ```
-├── content/book/                # Startup Research Handbook chapters
+├── content/book/                # Startup Research chapters
 │   └── software-engineering/     # Software Engineering handbook chapters
 ├── research/entries/            # Research logs with metadata and optional notes
 ├── src/
 │   ├── app/                     # Next.js App Router pages & API routes
-│   │   ├── book/                # Handbooks overview & MDX reader routes
+│   │   ├── book/                # Learning Library overview & MDX reader routes
 │   │   ├── github/              # Engineering journey & contribution stats
 │   │   ├── research/            # Research log, article reader, and local editor
 │   │   ├── spotify/             # Music player interface

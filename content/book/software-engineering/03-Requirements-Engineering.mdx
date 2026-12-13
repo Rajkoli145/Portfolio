@@ -5,7 +5,7 @@ summary: "Turn a vague idea into functional behavior, measurable qualities, and 
 
 ## Requirements connect intent to verification
 
-“Evaluate coding agents” sounds concrete until two developers implement it differently. One compares text responses; another runs generated code. One treats a container crash as a failed solution; another retries it indefinitely. Requirements expose those differences before they become incompatible software.
+“Evaluate coding agents” sounds concrete until two developers implement it differently. One compares text responses; another runs generated code. One treats a container crash as a failed solution; another retries it indefinitely. Writing the requirements down gives the team a chance to resolve those differences before implementation.
 
 A requirement describes an observable obligation. It should explain enough context to support a design decision, while leaving room for implementation choices. “Use PostgreSQL” is usually a technical constraint or decision. “Retain completed results after a process restart” is the behavior that might justify storage.
 
@@ -63,7 +63,7 @@ The type makes several states visible, but it does not validate incoming JSON at
 
 Trace each important requirement to one or more checks. “Never overwrite the user's source repository” should lead to an isolation design and a test that compares the source state before and after a deliberately failing run.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Exhaustive specifications written before discovery can harden guesses into bureaucracy. Vague stories shift unresolved decisions into implementation. Aim for enough precision to develop the next useful slice, then update the specification as you learn.
 

@@ -6,6 +6,7 @@ import test from "node:test";
 
 const base = process.env.HANDBOOK_BASE_URL ?? "http://127.0.0.1:3000";
 const books = [
+  { directory: "content/book/terminal-bench", route: "/book/terminal-bench", anchor: "terminal-bench", count: 1 },
   { directory: "content/book", route: "/book", anchor: "startup-research", count: 13 },
   { directory: "content/book/software-engineering", route: "/book/software-engineering", anchor: "software-engineering", count: 15 },
 ];
@@ -24,7 +25,7 @@ function linkedChapter(html, relation) {
   return tag?.match(/href="([^"]+)"/)?.[1];
 }
 
-test("both handbook tables of contents link every chapter in order", async () => {
+test("all handbook tables of contents link every chapter in order", async () => {
   const library = await page("/book");
   assert.equal(library.status, 200);
   for (const book of books) {
@@ -65,7 +66,7 @@ for (const book of books) {
 }
 
 test("invalid and cross-handbook chapter URLs return 404", async () => {
-  for (const path of ["/book/unknown-chapter", "/book/software-engineering/unknown-chapter", "/book/software-engineering/01-Finding-Problems", "/book/14-AgentBench"]) {
+  for (const path of ["/book/terminal-bench/unknown-chapter", "/book/software-engineering/15-Terminal-Bench-Foundations", "/book/unknown-chapter", "/book/software-engineering/unknown-chapter", "/book/software-engineering/01-Finding-Problems", "/book/14-AgentBench"]) {
     assert.equal((await page(path)).status, 404, path);
   }
 });

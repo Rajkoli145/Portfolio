@@ -3,11 +3,11 @@ title: "Case Study: Building AgentBench"
 summary: "Apply the lifecycle to a proposed local-first coding-agent evaluator, with explicit evidence boundaries and a practical engineering plan."
 ---
 
-## What this case study can establish
+## Design scope and current evidence
 
-AgentBench is the author's ongoing project, described as a local-first developer tool for evaluating AI coding agents against reproducible software engineering tasks. That description establishes the intended product direction. It does not establish that a CLI, runner, verifier, or release has been implemented.
+AgentBench is my project idea for a local tool that evaluates coding agents on repeatable software engineering tasks. This chapter describes a proposed design and a way to test it.
 
-No AgentBench source checkout, test output, release record, or benchmark measurements were supplied for this handbook. Consequently, the architecture, schemas, commands, and milestones below are **proposed designs and learning examples**. No functionality is marked implemented. The correct status is “implementation not verified from the available evidence,” which does not mean that no work exists elsewhere.
+Implementation has not been verified for this chapter. The CLI examples, architecture, reports, and milestones below are design examples. The table records what evidence would be needed before describing each part as implemented.
 
 | Area | Status in this case study | Evidence needed to mark implemented |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Update this table only with attributable evidence such as a repository revision,
 
 The working hypothesis is that developers comparing coding agents spend effort assembling tasks, resetting repositories, running agents, and interpreting results, while inconsistent inputs make conclusions difficult to trust. The intended early user is a developer who wants to evaluate a small set of trusted tasks locally and inspect the evidence directly.
 
-This is a discovery hypothesis, not a claim based on completed interviews. Investigate the last real comparison a target developer attempted. Which inputs changed? What was retained? Could they explain a different result? Distinguish individual experimentation from research-scale benchmarking and enterprise evaluation, because those audiences impose different requirements.
+This is a hypothesis to investigate through interviews. Investigate the last real comparison a target developer attempted. Which inputs changed? What was retained? Could they explain a different result? Distinguish individual experimentation from research-scale benchmarking and enterprise evaluation, because those audiences impose different requirements.
 
 The intended outcome is a completed, inspectable evaluation with identifiable inputs and an honest status. A broad public leaderboard is outside the proposed first scope.
 
@@ -149,7 +149,7 @@ Choose one proposed milestone. Turn it into a GitHub issue with a contract, fail
 
 ## Key takeaways
 
-- The product direction is known; implementation progress is not established here.
+- The design is a proposal; implementation needs separate evidence.
 - Build the smallest complete trusted-task workflow before expanding features.
 - Protect isolation, verifier integrity, outcome classification, and report identity.
 - Mark a milestone complete only when concrete evidence supports the claim.

@@ -59,7 +59,7 @@ export function HandbookLockScreen({ title }: { title?: string }) {
 
         <div className="space-y-2">
           <h2 className="text-2xl font-extrabold tracking-tight text-foreground">
-            Restricted Research Handbook
+            Restricted Learning Collection
           </h2>
           {title && (
             <p className="text-sm font-medium text-amber-600 dark:text-amber-400">

@@ -5,7 +5,7 @@ summary: "Move a verified artifact through environments with explicit configurat
 
 ## A release changes someone else's environment
 
-A development server running on your laptop is not a release. Deployment introduces a built artifact, configuration, permissions, external dependencies, and a user population you do not directly control. CI/CD makes that transition repeatable; it does not remove the need to decide what is safe to release.
+A development server running on your laptop is not a release. Deployment introduces a built artifact, configuration, permissions, external dependencies, and a user population you do not directly control. CI/CD makes that transition repeatable. You still need checks that justify releasing the change.
 
 For a web application, deployment may mean promoting a server build and static assets. For a local Python CLI, it may mean publishing an installable package and documenting compatible runtimes. An evaluator's Docker execution image is another artifact with its own version and dependency history. Treat these as related but separate release units.
 
@@ -73,7 +73,7 @@ Database changes need extra care. A rollback to old application code may fail ag
 
 For a CLI release, verify installation into a fresh environment, help output, fixture execution, report compatibility, and upgrade instructions. Publishing a package that works only from the source checkout is a deployment failure even if its unit tests pass.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Manual steps hidden in someone's terminal make releases depend on memory. Fully automated deployment without reliable checks merely automates mistakes. Staging environments that use production secrets create avoidable consequences.
 

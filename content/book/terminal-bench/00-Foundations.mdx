@@ -1,0 +1,148 @@
+---
+title: "Learning Terminal-Bench: Tasks, Trials, and Agent Evaluation"
+createdAt: "2026-12-13"
+updatedAt: "2026-12-13"
+summary: "My first learning session on task authoring, leaderboard scores, repeated trials, verification, and a medical claims case study."
+---
+
+# Learning Terminal-Bench
+
+Learning journal — December 13, 2026.
+
+## Why I am learning this
+
+I have done contract task authoring work for about eleven months, often using AI to get the work done. I now want to understand the reasoning behind that work: what a benchmark measures, how to create a fair task, and how to interpret agent failures. This chapter records the foundations I covered; it does not claim mastery yet.
+
+## What Terminal-Bench measures
+
+Terminal-Bench evaluates whether AI agents can complete tasks using a terminal. A model provides reasoning and decisions; the surrounding agent supplies tools, instructions, and the loop for taking actions and observing results. The harness prepares the environment, runs the agent, invokes verification, and records results.
+
+Attempting a benchmark task does not automatically train the model or update its weights. Researchers and developers can use the results later to guide improvements.
+
+## The four main pieces of a task
+
+| Piece | What it does |
+| --- | --- |
+| Instruction | Explains the required outcome and constraints. |
+| Environment | Provides the starting files, tools, data, and problem, often using Docker. |
+| Tests or verifier | Checks the finished result against the requirements. |
+| Reference solution | Demonstrates a valid way to solve the task and helps validate the environment and tests. |
+
+The reference solution and hidden verifier are kept out of the agent's working environment during evaluation. A task can also provide visible examples or checks that help the agent investigate. Task configuration connects the pieces and sets limits such as time and resources.
+
+## My first example: broken Python
+
+In this checkout, `original-tasks/broken-python/task.yaml` tells the agent that the system Python cannot install packages with pip. Its Dockerfile deliberately removes pip, setuptools, and wheel package files.
+
+A useful first diagnostic command is `python -m pip --version`. If Python cannot find pip, that narrows the problem. The reference solution downloads and runs the pip bootstrap installer using Python. The tests check whether pip can be imported and can install a small package.
+
+The lesson is to connect each piece: the instruction describes a symptom, the environment reproduces it, the agent investigates and repairs it, and the verifier checks the result.
+
+## Reading leaderboard numbers
+
+A leaderboard row represents a model paired with an agent under an evaluation configuration. Resolution rate describes how often that setup solves the benchmark tasks. Higher resolution rate is evidence of better performance on that benchmark; it does not isolate reasoning ability or establish superiority at every kind of work.
+
+| Item | Meaning |
+| --- | --- |
+| Benchmark version | Which task set and grading version the results refer to. |
+| Model version | Identifies the model; it is not a score. |
+| Agent | The system using the model to take actions. |
+| Reasoning effort | A configuration setting such as high or max. |
+| Resolution rate | The aggregate success rate on the evaluated task set. |
+| Confidence interval | Statistical uncertainty around the reported score. |
+| Tokens and cost | Resources used for the evaluated trials. |
+
+Comparisons should consider the task set, agent, settings, limits, and evaluation procedure. An aggregate score is not the probability that a model will solve my particular new task.
+
+## What 2/5 means
+
+In our task authoring discussion, 2/5 meant two successful trials out of five attempts at the same task. Each trial starts from the intended initial state. Results may vary because agents can take different paths.
+
+Five attempts provide limited evidence, not an exact long-term success probability. I should also check a contract's definition: notation such as pass@k can have a different meaning from a simple count of successful trials.
+
+## Finding and validating task ideas
+
+I cannot know a new task's difficulty for a target agent just by imagining it. I form a hypothesis, build the task, run the specified agent configuration, and inspect the results.
+
+Ideas can come from problems I have encountered, reproducible public bug reports, missing project features, or workflows described by domain experts. Science, finance, operations, and engineering experts can contribute by explaining realistic work and what a correct result requires.
+
+Before building an idea, I should ask:
+
+1. Would someone benefit from this result?
+2. Can I reproduce the starting state?
+3. Can I clearly explain what success requires?
+4. Can a program reliably check the outcome while accepting valid alternative solutions?
+
+A useful process is: choose a problem, write its instruction, build the environment, implement a reference solution and verifier, validate the task, run the target agents, and inspect failures. A failure may reveal an agent limitation or a task defect. The reference solution passing is necessary evidence, but does not by itself prove that every test is fair or complete.
+
+If a contract requests a task a target model struggles with, the challenge should come from the work itself. Hidden requirements, broken environments, and impossible demands do not establish useful difficulty. Published examples help me understand task design; new submissions should follow the contract's originality and source requirements.
+
+## Case study: medical claims processing
+
+We examined `medical-claims-processing` on Harbor Hub. It was not present in my local checkout. This is a simulated claims review workflow using synthetic invoices modeled on German GOÄ billing patterns.
+
+The agent has two connected responsibilities:
+
+1. Repair a billing rule engine using supplied rules and `T-*` reference cases with expected flags, install the repaired engine, and regenerate flags.
+2. Review ten `R-*` cases and submit an approve, reduce, or reject decision and reimbursement amount for each invoice line. Invoice images take precedence when structured data disagrees with them.
+
+This combines code debugging, document reading, source comparison, domain rules, and calculations. The reference cases available to the agent are distinct from the hidden evaluation checks.
+
+### What the linked attempt showed
+
+The linked evaluation displayed four attempts. We inspected attempt four, using GPT-6.3 Astra with Codex. Its agent run lasted 8 minutes 50 seconds.
+
+The verifier showed seven engine checks and ten flag regeneration checks passing. Decisions passed for R-006, R-007, R-009, and R-010, and failed for R-001 through R-005 and R-008. That is 21 checks passed and six failed.
+
+The task uses an all-or-nothing reward: the repaired engine and every review case must pass. Therefore the final reward was 0.0 despite substantial partial success. A failed case-level decision check does not mean every invoice line in that case was wrong.
+
+We have not traced the incorrect lines or established the precise cause of those errors. We also have not inspected why the agent decided to stop. Those remain questions for a later session.
+
+### Why eight hours did not mean eight hours of work
+
+Each trial had a maximum agent time of eight hours. The agent could finish earlier if it believed its work was complete. Four trials allow up to 32 aggregate agent-hours, but that is not observed usage or necessarily elapsed time, because trials may overlap.
+
+When an agent finishes, hidden verification checks its submitted work. In the evaluation we discussed, those results are not automatically fed back to restart the finished agent. Finishing a run and passing verification are separate events.
+
+## What I understand now
+
+I can explain the four main task pieces, distinguish evaluation from training, read a leaderboard score, interpret a repeated-trial success count, and explain why an agent can finish early and still fail verification. I understand that task difficulty needs evidence from actual runs and that an overall failure can contain useful partial successes.
+
+## What I still need to practice
+
+- Trace one failed invoice decision from its source document through the agent's submission and verifier.
+- Read an environment definition and identify what the agent can access.
+- Build a small task and validate both correct and incorrect outputs.
+- Run repeated trials and explain their results without overstating the evidence.
+
+## Resources and evidence
+
+- [Terminal-Bench task gallery](https://www.tbench.ai/tasks)
+- [Task ideas discussions](https://github.com/harbor-framework/terminal-bench/discussions/categories/task-ideas)
+- [Contribution guide](https://github.com/harbor-framework/terminal-bench/blob/main/CONTRIBUTING.md)
+- [Harbor task format](https://docs.harborframework.com/tasks/overview)
+- [Medical claims task overview and grading explanation](https://hub.harborframework.com/orgs/terminal-bench/tasks/medical-claims-processing/latest/readme)
+- [Medical claims task files](https://hub.harborframework.com/orgs/terminal-bench/tasks/medical-claims-processing/latest/files)
+- [Inspected trial](https://hub.harborframework.com/orgs/harbor-hub-bot/jobs/4b30c4e8-e97e-5c34-9e4f-05dfc27246f6/trials/6e584800-bbd6-53b1-baf6-b02200e72826)
+- [Inspected verifier results](https://hub.harborframework.com/orgs/harbor-hub-bot/jobs/4b30c4e8-e97e-5c34-9e4f-05dfc27246f6/trials/6e584800-bbd6-53b1-baf6-b02200e72826/verifier)
+
+## Template for my next learning session
+
+- **Date and topic:**
+- **What I understood:**
+- **Example or evidence I inspected:**
+- **What I tried myself:**
+- **What remains uncertain:**
+- **Next practice step:**
+
+## Practical exercise
+
+Choose one task and identify its instruction, environment, verifier, and reference solution. Explain what the agent can access, what a passing outcome requires, and what evidence would distinguish an agent error from a task defect.
+
+## Key takeaways
+
+- A benchmark evaluates an agent setup under specified conditions.
+- Valid tasks have clear requirements, reproducible environments, and reliable outcome checks.
+- Repeated trials provide evidence about difficulty; small samples leave uncertainty.
+- Finishing early and passing verification are separate events.
+- A zero overall reward can still contain substantial partial success.

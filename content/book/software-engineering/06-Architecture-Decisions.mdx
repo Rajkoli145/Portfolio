@@ -5,7 +5,7 @@ summary: "Use modular boundaries, explicit interfaces, and decision records to m
 
 ## Architecture determines the cost of change
 
-Architecture is the arrangement of responsibilities and dependencies that makes some changes easy and others difficult. For a small developer tool, the important question is often whether a new agent adapter can be added without rewriting verification or reporting. A fashionable deployment topology does not answer that question.
+Architecture is the arrangement of responsibilities and dependencies that makes some changes easy and others difficult. For a small developer tool, the important question is often whether a new agent adapter can be added without rewriting verification or reporting. Choose the structure around the changes you expect to make.
 
 Start with likely changes and important guarantees. Task formats may evolve. Agent interfaces may differ. Reports must remain interpretable. Execution cleanup must happen even when an adapter fails. These pressures suggest boundaries before they suggest frameworks.
 
@@ -67,7 +67,7 @@ Evidence needed: A pilot with enough reports to observe actual browsing needs.
 
 An ADR is not evidence that a feature has shipped. Its status distinguishes a proposal, an accepted choice, and a superseded decision. Link an accepted decision to implementation and verification evidence when available.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Premature generic frameworks make hypothetical changes easy while making today's code harder to understand. Ignoring boundaries entirely makes provider details leak into core rules. Prefer the smallest interface that protects a real variation or risk.
 

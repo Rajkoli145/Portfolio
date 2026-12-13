@@ -68,7 +68,7 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/book", icon: NotebookIcon, label: "Book" },
+    { href: "/book", icon: NotebookIcon, label: "Learning Library" },
     { href: "/research", icon: FlaskConical, label: "Research" },
     { href: "/agents", icon: Bot, label: "Ask AI" },
     { href: "/cv", icon: FileText, label: "Resume" },

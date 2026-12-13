@@ -5,8 +5,8 @@ import { handbooks } from "@/lib/handbooks";
 import { BookOpen } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Handbooks",
-  description: "Practical handbooks for startup research, software engineering, and product development.",
+  title: "Learning Library",
+  description: "Guides and learning notes on startup research, software engineering, product development, and Terminal-Bench evaluation.",
 };
 
 export default function BookPage() {
@@ -19,8 +19,8 @@ export default function BookPage() {
               <BookOpen className="size-3.5" aria-hidden="true" />
               <span>Research & Engineering</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">Handbooks</h1>
-            <p className="text-lg text-muted-foreground max-w-[620px]">Practical guides to finding real problems and turning software ideas into useful products.</p>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">Learning Library</h1>
+            <p className="text-lg text-muted-foreground max-w-[620px]">Guides, project notes, and lessons from learning software engineering, startup research, and AI agent evaluation.</p>
           </div>
         </BlurFade>
         <div className="flex flex-col gap-12">

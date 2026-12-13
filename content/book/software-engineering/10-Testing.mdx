@@ -5,7 +5,7 @@ summary: "Choose tests that verify meaningful behavior across unit, integration,
 
 ## Tests are evidence for specific claims
 
-A green suite does not prove a product works in every situation. It shows that particular checks passed under particular conditions. Good testing starts by deciding which claims need evidence and which failures would matter to users.
+A green suite does not prove a product works in every situation. It shows that particular checks passed under particular conditions. Start by listing the behavior you need to check and the failures that would matter to users.
 
 For an evaluator, the central claim is not simply “the command exits.” It is that task inputs are interpreted correctly, execution is bounded, verification outcomes are classified honestly, reports identify the inputs, and resources are cleaned up. Each claim needs checks at the boundary where it could fail.
 
@@ -55,7 +55,7 @@ Flaky tests are unreliable evidence. Investigate shared state, timing assumption
 
 Run inexpensive checks on each change and expensive environment tests where they provide enough value. Keep test commands documented and failure output actionable. Coverage can reveal unexercised areas, but a high percentage does not establish meaningful assertions or a correct product specification.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Tests that copy implementation logic can agree with the same bug. Snapshotting every large output makes reviews noisy and can encourage automatic approval. Assert stable contracts and critical content; snapshot selectively when a whole structured output is itself the contract.
 

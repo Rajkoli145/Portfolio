@@ -7,7 +7,7 @@ summary: "Develop a small feature through a branch, focused commits, a reviewabl
 
 Git records changes to content. A good engineering workflow uses that history to explain why behavior changed, how it was verified, and how to recover when it causes trouble. GitHub adds issues, pull requests, review, and automation around that history.
 
-A branch is a movable reference to a commit, not a private copy of the entire project. A pull request compares changes and creates a place for review; opening one does not demonstrate correctness. The workflow becomes useful when changes are small enough to understand and their intended behavior is explicit.
+A branch is a movable reference to a commit, not a private copy of the entire project. A pull request compares changes and creates a place for review; opening one does not demonstrate correctness. Keep changes small enough to review, and explain the behavior each change is meant to produce.
 
 ## Develop one feature in a short-lived branch
 
@@ -62,7 +62,7 @@ Link issues to PRs so a completed implementation can be traced back to acceptanc
 
 Never commit credentials as a shortcut for passing CI. An accidental credential exposure requires rotation or revocation; deleting the file in a later commit does not erase previous exposure. Use repository secrets or the deployment environment's credential mechanism.
 
-## Common mistakes and tradeoffs
+## What to watch for
 
 Long-lived branches defer integration risk. Huge “cleanup plus feature” PRs make behavior changes difficult to isolate. Tiny commits that do not form meaningful review units can create noise too. Aim for focused changes, not the maximum number of commits.
 
